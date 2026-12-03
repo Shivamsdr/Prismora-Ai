@@ -16,6 +16,25 @@
    ============================================================ */
 
 :root {
+  color-scheme: light;
+
+  /* ── RGB channels for Tailwind theme tokens ──────────────── */
+  --neutral-0:   255 255 255;
+  --neutral-50:  248 249 250;
+  --neutral-100: 241 243 245;
+  --neutral-200: 233 236 239;
+  --neutral-300: 222 226 230;
+  --neutral-400: 206 212 218;
+  --neutral-500: 173 181 189;
+  --neutral-600: 108 117 125;
+  --neutral-700: 73 80 87;
+  --neutral-800: 52 58 64;
+  --neutral-900: 33 37 41;
+  --neutral-950: 13 17 23;
+  --surface:     255 255 255;
+  --heading:     30 58 95;
+  --accent:      15 118 110;
+
   /* ── Colour: Brand ───────────────────────────────────────── */
   --color-primary:          #0d9488;   /* teal-600  */
   --color-primary-light:    #14b8a6;   /* teal-500  */
@@ -44,8 +63,8 @@
   /* ── Colour: Text ────────────────────────────────────────── */
   --color-text-primary:     #212529;   /* neutral-900 */
   --color-text-secondary:   #495057;   /* neutral-700 */
-  --color-text-tertiary:    #6c757d;   /* neutral-600 */
-  --color-text-disabled:    #adb5bd;   /* neutral-500 */
+  --color-text-tertiary:    #596169;   /* >= 5.9:1 on --color-bg and white */
+  --color-text-disabled:    #687078;   /* >= 4.7:1 on --color-bg and white */
   --color-text-inverse:     #ffffff;
   --color-text-on-primary:  #ffffff;
 
@@ -127,6 +146,77 @@
   --content-narrow:  48rem;     /* 768px */
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* ── RGB channels for Tailwind theme tokens ──────────────── */
+  --neutral-0:   22 27 34;
+  --neutral-50:  13 17 23;
+  --neutral-100: 22 27 34;
+  --neutral-200: 42 49 60;
+  --neutral-300: 58 66 78;
+  --neutral-400: 91 101 115;
+  --neutral-500: 139 149 163;
+  --neutral-600: 169 178 191;
+  --neutral-700: 195 202 211;
+  --neutral-800: 221 226 232;
+  --neutral-900: 238 241 244;
+  --neutral-950: 248 250 252;
+  --surface:     22 27 34;
+  --heading:     238 241 244;
+  --accent:      94 234 212;
+
+  /* ── Colour: Brand ───────────────────────────────────────── */
+  --color-primary:          #2dd4bf;   /* teal-400  */
+  --color-primary-light:    #5eead4;   /* teal-300  */
+  --color-primary-dark:     #5eead4;   /* teal-300 for AA text contrast */
+  --color-primary-subtle:   rgba(20, 184, 166, 0.14);
+
+  --color-secondary:        #eef1f4;   /* high-contrast heading text */
+  --color-secondary-light:  #c3cad3;
+  --color-secondary-dark:   #ffffff;
+  --color-secondary-subtle: rgba(148, 163, 184, 0.14);
+
+  --color-accent:           #5eead4;   /* teal-300  */
+  --color-accent-muted:     #115e59;   /* teal-800  */
+
+  /* ── Colour: Surfaces ────────────────────────────────────── */
+  --color-bg:               #0d1117;
+  --color-surface:          #161b22;
+  --color-surface-raised:   #1c2129;
+  --color-surface-sunken:   #11161d;
+
+  /* ── Colour: Borders ─────────────────────────────────────── */
+  --color-border:           #2a313c;
+  --color-border-strong:    #3a424e;
+  --color-border-focus:     #2dd4bf;
+
+  /* ── Colour: Text ────────────────────────────────────────── */
+  --color-text-primary:     #eef1f4;
+  --color-text-secondary:   #c3cad3;
+  --color-text-tertiary:    #a9b2bf;
+  --color-text-disabled:    #8b95a3;
+  --color-text-inverse:     #0d1117;
+  --color-text-on-primary:  #ffffff;
+
+  /* ── Colour: Semantic ────────────────────────────────────── */
+  --color-success:          #34d399;
+  --color-success-light:    rgba(5, 150, 105, 0.18);
+  --color-warning:          #fbbf24;
+  --color-warning-light:    rgba(217, 119, 6, 0.18);
+  --color-error:            #f87171;
+  --color-error-light:      rgba(220, 38, 38, 0.18);
+  --color-info:             #38bdf8;
+  --color-info-light:       rgba(2, 132, 199, 0.18);
+
+  /* ── Shadows ─────────────────────────────────────────────── */
+  --shadow-xs:  0 1px 2px 0 rgb(0 0 0 / 0.25);
+  --shadow-sm:  0 1px 3px 0 rgb(0 0 0 / 0.35), 0 1px 2px -1px rgb(0 0 0 / 0.25);
+  --shadow-md:  0 4px 12px -2px rgb(0 0 0 / 0.4), 0 2px 6px -2px rgb(0 0 0 / 0.3);
+  --shadow-lg:  0 8px 24px -4px rgb(0 0 0 / 0.45), 0 4px 10px -4px rgb(0 0 0 / 0.3);
+  --shadow-xl:  0 16px 40px -8px rgb(0 0 0 / 0.55), 0 8px 16px -8px rgb(0 0 0 / 0.35);
+}
+
 /* ============================================================
    BASE RESET & DEFAULTS
    ============================================================ */
@@ -164,6 +254,11 @@ body {
   flex-direction: column;
 }
 
+main,
+#main-content {
+  scroll-margin-top: var(--navbar-height);
+}
+
 /* ── Focus styles ────────────────────────────────────────── */
 :focus-visible {
   outline: 2px solid var(--color-primary);
@@ -175,6 +270,11 @@ body {
 ::selection {
   background-color: var(--color-primary-subtle);
   color: var(--color-secondary);
+}
+
+:root[data-theme="dark"] ::selection {
+  background-color: rgba(20, 184, 166, 0.25);
+  color: #eef1f4;
 }
 
 /* ── Scrollbar (Webkit) ──────────────────────────────────── */
@@ -222,12 +322,16 @@ h1, h2, h3, h4, h5, h6 {
 
 /* ── Links ───────────────────────────────────────────────── */
 a {
-  color: var(--color-primary);
+  color: var(--color-primary-dark);
   text-decoration: none;
   transition: color var(--duration-base) var(--ease-default);
 }
 a:hover {
-  color: var(--color-primary-dark);
+  color: #115e59;
+}
+
+:root[data-theme="dark"] a:hover {
+  color: #99f6e4;
 }
 
 /* ── Code ────────────────────────────────────────────────── */
@@ -316,18 +420,30 @@ samp {
 
   .badge-success {
     background-color: var(--color-success-light);
-    color: var(--color-success);
+    color: #065f46;
   }
 
   .badge-warning {
     background-color: var(--color-warning-light);
-    color: var(--color-warning);
+    color: #92400e;
   }
 
   .badge-error {
     background-color: var(--color-error-light);
-    color: var(--color-error);
+    color: #991b1b;
   }
+}
+
+:root[data-theme="dark"] .badge-success {
+  color: #6ee7b7;
+}
+
+:root[data-theme="dark"] .badge-warning {
+  color: #fde68a;
+}
+
+:root[data-theme="dark"] .badge-error {
+  color: #fca5a5;
 }
 
 /* ============================================================
@@ -362,5 +478,15 @@ samp {
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
     border-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

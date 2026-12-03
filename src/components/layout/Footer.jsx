@@ -46,7 +46,7 @@ export default function Footer() {
                 ['History', '/history'],
               ].map(([label, to]) => (
                 <li key={to}>
-                  <Link to={to} className="text-xs text-neutral-500 hover:text-teal-600 transition-base">
+                  <Link to={to} className="inline-flex items-center text-xs text-neutral-700 hover:text-accent transition-base coarse:min-h-11">
                     {label}
                   </Link>
                 </li>
@@ -63,7 +63,7 @@ export default function Footer() {
                 ['About', '/about'],
               ].map(([label, to]) => (
                 <li key={to}>
-                  <Link to={to} className="text-xs text-neutral-500 hover:text-teal-600 transition-base">
+                  <Link to={to} className="inline-flex items-center text-xs text-neutral-700 hover:text-accent transition-base coarse:min-h-11">
                     {label}
                   </Link>
                 </li>
@@ -85,10 +85,10 @@ export default function Footer() {
         <div
           className="mt-8 pt-6 border-t border-neutral-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2"
         >
-          <span className="text-xs" style={{ color: 'var(--color-text-disabled)', fontFamily: 'var(--font-mono)' }}>
+          <span className="text-xs" style={{ color: 'var(--color-text-tertiary)', fontFamily: 'var(--font-mono)' }}>
             © {new Date().getFullYear()} PRISMORA AI — Ayush Kumar. All rights reserved.
           </span>
-          <span className="text-xs" style={{ color: 'var(--color-text-disabled)', fontFamily: 'var(--font-mono)' }}>
+          <span className="text-xs" style={{ color: 'var(--color-text-tertiary)', fontFamily: 'var(--font-mono)' }}>
             Research Prototype · v1.0.0 · frontend-staging
           </span>
         </div>

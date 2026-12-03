@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import SkipLink        from '@components/common/SkipLink';
 
 import Home            from '@pages/Home';
 import Login           from '@pages/Login';
@@ -14,6 +15,7 @@ import ExplainableViewer from '@pages/ExplainableViewer';
 export default function AppRouter() {
   return (
     <BrowserRouter>
+      <SkipLink />
       <Routes>
         {/* ── Public routes ─────────────────────────── */}
         <Route path="/"                  element={<Home />} />
@@ -38,7 +40,10 @@ export default function AppRouter() {
 
 function NotFound() {
   return (
-    <div
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="focus:outline-none"
       style={{
         minHeight: '100vh',
         display: 'flex',
@@ -58,9 +63,9 @@ function NotFound() {
         404
       </h1>
       <p style={{ margin: 0 }}>This page does not exist.</p>
-      <a href="/" style={{ color: 'var(--color-primary)', fontSize: '0.875rem', fontWeight: 500 }}>
+      <Link to="/" className="inline-flex items-center coarse:min-h-11" style={{ color: 'var(--color-primary-dark)', fontSize: '0.875rem', fontWeight: 500 }}>
         Return home →
-      </a>
-    </div>
+      </Link>
+    </main>
   );
 }

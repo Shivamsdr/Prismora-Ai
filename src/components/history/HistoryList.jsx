@@ -14,7 +14,7 @@ export default function HistoryList({ sessions, onDelete }) {
         {['Modality', 'Prediction', 'Confidence', 'Model', 'Date & Time', 'Actions'].map((col) => (
           <span
             key={col}
-            className="font-mono text-2xs uppercase tracking-wider text-neutral-500"
+            className="font-mono text-2xs uppercase tracking-wider text-neutral-700"
           >
             {col}
           </span>

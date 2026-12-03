@@ -14,6 +14,9 @@ export default function WorkspaceLayout({ children }) {
     >
       <WorkspaceHeader />
       <main
+        id="main-content"
+        tabIndex={-1}
+        className="focus:outline-none"
         style={{
           flex: 1,
           paddingTop: 'var(--navbar-height)',

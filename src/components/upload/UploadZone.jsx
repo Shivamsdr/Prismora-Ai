@@ -84,8 +84,8 @@ export default function UploadZone({
         'rounded-lg border border-dashed transition-base cursor-pointer',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2',
         isDragging
-          ? 'border-teal-600 bg-teal-50/70'
-          : 'border-neutral-300 bg-neutral-50 hover:border-teal-600 hover:bg-teal-50/30',
+          ? 'border-teal-600 dark:border-teal-400 bg-teal-50/70 dark:bg-teal-500/10'
+          : 'border-neutral-300 bg-neutral-50 hover:border-teal-600 dark:hover:border-teal-400 hover:bg-teal-50/30 dark:hover:bg-teal-500/5',
         disabled ? 'opacity-60 cursor-not-allowed' : '',
       ].join(' ')}
     >
@@ -103,14 +103,14 @@ export default function UploadZone({
         className={[
           'flex items-center justify-center w-11 h-11 rounded-md border mb-4 transition-base',
           isDragging
-            ? 'border-teal-300 bg-teal-100 text-teal-700'
-            : 'border-neutral-200 bg-white text-teal-600 shadow-xs',
+            ? 'border-teal-300 dark:border-teal-700 bg-teal-100 dark:bg-teal-500/20 text-accent'
+            : 'border-neutral-200 bg-surface text-accent shadow-xs',
         ].join(' ')}
       >
         <Upload size={20} aria-hidden="true" />
       </div>
 
-      <p className="text-sm font-semibold text-navy-600 mb-1">
+      <p className="text-sm font-semibold text-heading mb-1">
         {isDragging ? `Drop ${modalityName} here` : `Select or drop a ${modalityName}`}
       </p>
 
@@ -124,20 +124,20 @@ export default function UploadZone({
           e.stopPropagation();
           openFilePicker();
         }}
-        className="inline-flex items-center gap-2 px-4 py-2 rounded-md text-xs font-semibold border border-neutral-300 bg-white text-neutral-800 hover:border-teal-600 hover:text-teal-700 shadow-xs transition-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+        className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md text-xs font-semibold border border-neutral-300 bg-surface text-neutral-800 hover:border-teal-600 dark:hover:border-teal-400 hover:text-accent shadow-xs transition-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 coarse:min-h-11 coarse:min-w-11"
       >
         <FolderOpen size={14} aria-hidden="true" />
         Browse files
       </button>
 
       <div className="mt-5 pt-4 border-t border-neutral-200/80 flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
-        <span className="font-mono text-2xs uppercase tracking-wider text-neutral-500">
+        <span className="font-mono text-2xs uppercase tracking-wider text-neutral-700">
           Formats: JPG · JPEG · PNG
         </span>
-        <span className="font-mono text-2xs uppercase tracking-wider text-neutral-400">
+        <span aria-hidden="true" className="font-mono text-2xs uppercase tracking-wider text-neutral-400">
           |
         </span>
-        <span className="font-mono text-2xs uppercase tracking-wider text-neutral-500">
+        <span className="font-mono text-2xs uppercase tracking-wider text-neutral-700">
           Max size: 10 MB
         </span>
       </div>

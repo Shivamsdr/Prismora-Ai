@@ -1,11 +1,15 @@
 import AppRouter from '@/routes';
+import { ThemeProvider } from '@context';
 
 /**
  * App — Root component.
  *
- * Renders the application router. Global providers (context, theme, etc.)
- * will be layered here in subsequent phases.
+ * Wraps the application router with ThemeProvider (light / dark / system).
  */
 export default function App() {
-  return <AppRouter />;
+  return (
+    <ThemeProvider>
+      <AppRouter />
+    </ThemeProvider>
+  );
 }

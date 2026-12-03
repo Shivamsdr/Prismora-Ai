@@ -10,5 +10,4 @@
  * NotificationContext — toast/notification system
  */
 
-// Contexts will be exported from this file as they are created.
-// Example: export { AppProvider, useApp } from './AppContext';
+export { ThemeProvider, useTheme } from './ThemeContext';

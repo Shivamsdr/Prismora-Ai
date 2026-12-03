@@ -14,7 +14,12 @@ export default function Home() {
     <div className="flex flex-col min-h-screen" style={{ background: 'var(--color-bg)' }}>
       <Navbar />
 
-      <main className="flex-1" style={{ paddingTop: 'var(--navbar-height)' }}>
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="flex-1 focus:outline-none"
+        style={{ paddingTop: 'var(--navbar-height)' }}
+      >
         <HeroSection />
         <ModalitySection />
         <ResearchPrinciplesSection />
@@ -61,7 +66,7 @@ function HeroSection() {
               />
               <span
                 className="label-caps"
-                style={{ color: 'var(--color-primary)', fontFamily: 'var(--font-mono)' }}
+                style={{ color: 'var(--color-primary-dark)', fontFamily: 'var(--font-mono)' }}
               >
                 Research Platform · v1
               </span>
@@ -82,7 +87,7 @@ function HeroSection() {
               Intelligent Medical{' '}
               <span style={{ color: 'var(--color-text-primary)' }}>Imaging.</span>
               <br />
-              <span style={{ color: 'var(--color-primary)' }}>Built Around</span>{' '}
+              <span style={{ color: 'var(--color-primary-dark)' }}>Built Around</span>{' '}
               Reliability.
             </h1>
 
@@ -105,29 +110,22 @@ function HeroSection() {
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
                 to="/dashboard"
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white transition-base"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold bg-teal-700 text-white hover:bg-teal-800 transition-base coarse:min-h-11"
                 style={{
-                  background: 'var(--color-primary)',
                   borderRadius: 'var(--radius-md)',
                   boxShadow: '0 1px 3px rgb(0 0 0 / 0.12)',
                 }}
-                onMouseEnter={e => e.currentTarget.style.background = 'var(--color-primary-dark)'}
-                onMouseLeave={e => e.currentTarget.style.background = 'var(--color-primary)'}
               >
                 Explore the platform
                 <ArrowRight size={15} />
               </Link>
               <Link
                 to="/research"
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium transition-base"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium border border-neutral-300 text-heading hover:border-teal-600 dark:hover:border-teal-400 hover:text-accent transition-base coarse:min-h-11"
                 style={{
-                  color: 'var(--color-secondary)',
-                  border: '1px solid var(--color-border-strong)',
                   borderRadius: 'var(--radius-md)',
                   background: 'transparent',
                 }}
-                onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--color-primary)'; e.currentTarget.style.color = 'var(--color-primary)'; }}
-                onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--color-border-strong)'; e.currentTarget.style.color = 'var(--color-secondary)'; }}
               >
                 Explore our research
               </Link>
@@ -146,7 +144,7 @@ function HeroSection() {
                 <div key={k} className="flex items-center gap-1.5 pt-3">
                   <span
                     className="text-2xs font-medium tracking-caps uppercase"
-                    style={{ color: 'var(--color-text-disabled)', fontFamily: 'var(--font-mono)' }}
+                    style={{ color: 'var(--color-text-tertiary)', fontFamily: 'var(--font-mono)' }}
                   >
                     {k}
                   </span>
@@ -164,11 +162,11 @@ function HeroSection() {
           {/* ── Right: scientific visual ─────────────────── */}
           <div className="flex justify-center lg:justify-end">
             <div
-              className="relative"
+              className="relative border border-neutral-300"
               style={{
                 padding: '1px',
                 borderRadius: 'var(--radius-lg)',
-                background: 'linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%)',
+                background: 'var(--color-border)',
                 boxShadow: 'var(--shadow-md)',
               }}
             >
@@ -184,7 +182,7 @@ function HeroSection() {
               {/* Caption */}
               <div
                 className="absolute -bottom-7 right-0"
-                style={{ fontFamily: 'var(--font-mono)', fontSize: '0.65rem', color: 'var(--color-text-disabled)' }}
+                style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6875rem', color: 'var(--color-text-tertiary)' }}
               >
                 Schematic representation — no real patient data
               </div>
@@ -272,35 +270,30 @@ function ModalitySection() {
 function ModalityCard({ icon, tag, index, title, task, details, cta, to }) {
   return (
     <div
-      className="flex flex-col gap-5 p-7 transition-base"
+      className="flex flex-col gap-5 p-7 transition-base bg-surface border border-neutral-200 hover:border-teal-600 dark:hover:border-teal-400 shadow-sm hover:shadow-md"
       style={{
-        background: 'var(--color-surface)',
-        border: '1px solid var(--color-border)',
         borderRadius: 'var(--radius-xl)',
-        boxShadow: 'var(--shadow-sm)',
       }}
-      onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--color-primary)'; e.currentTarget.style.boxShadow = 'var(--shadow-md)'; }}
-      onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--color-border)'; e.currentTarget.style.boxShadow = 'var(--shadow-sm)'; }}
     >
       {/* Card header */}
       <div className="flex items-start justify-between">
         <div className="flex items-center gap-2.5">
           <div
             className="flex items-center justify-center w-8 h-8 rounded"
-            style={{ background: 'var(--color-primary-subtle)', color: 'var(--color-primary)', borderRadius: 'var(--radius-md)' }}
+            style={{ background: 'var(--color-primary-subtle)', color: 'var(--color-primary-dark)', borderRadius: 'var(--radius-md)' }}
           >
             {icon}
           </div>
           <span
             className="label-caps"
-            style={{ color: 'var(--color-primary)', fontFamily: 'var(--font-mono)' }}
+            style={{ color: 'var(--color-primary-dark)', fontFamily: 'var(--font-mono)' }}
           >
             {tag}
           </span>
         </div>
         <span
           className="text-2xs font-medium"
-          style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text-disabled)', letterSpacing: '0.08em' }}
+          style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text-tertiary)', letterSpacing: '0.08em' }}
         >
           {index}
         </span>
@@ -340,7 +333,7 @@ function ModalityCard({ icon, tag, index, title, task, details, cta, to }) {
           >
             <span
               className="shrink-0 w-16 text-2xs uppercase tracking-wide font-medium"
-              style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text-disabled)', paddingTop: '1px' }}
+              style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text-tertiary)', paddingTop: '1px' }}
             >
               {label}
             </span>
@@ -357,10 +350,7 @@ function ModalityCard({ icon, tag, index, title, task, details, cta, to }) {
       {/* CTA */}
       <Link
         to={to}
-        className="inline-flex items-center gap-1.5 mt-auto text-sm font-medium transition-base group"
-        style={{ color: 'var(--color-primary)' }}
-        onMouseEnter={e => e.currentTarget.style.color = 'var(--color-primary-dark)'}
-        onMouseLeave={e => e.currentTarget.style.color = 'var(--color-primary)'}
+        className="inline-flex items-center gap-1.5 mt-auto text-sm font-medium text-accent hover:text-teal-800 dark:hover:text-teal-200 transition-base group coarse:min-h-11"
       >
         {cta}
         <ChevronRight size={15} className="group-hover:translate-x-0.5 transition-base" />
@@ -440,21 +430,17 @@ function ResearchPrinciplesSection() {
             </p>
             {/* Prominent "Research" badge */}
             <div
-              className="inline-flex items-center gap-1.5 px-3 py-1 mt-1 w-fit rounded"
-              style={{
-                border: '1px solid #d97706',
-                background: '#fef3c7',
-                borderRadius: 'var(--radius-md)',
-              }}
+              className="inline-flex items-center gap-1.5 px-3 py-1 mt-1 w-fit rounded border border-amber-500 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40"
+              style={{ borderRadius: 'var(--radius-md)' }}
             >
-              <div className="w-1.5 h-1.5 rounded-full" style={{ background: '#d97706' }} />
+              <div className="w-1.5 h-1.5 rounded-full bg-amber-600 dark:bg-amber-400" />
               <span
+                className="text-amber-800 dark:text-amber-200"
                 style={{
                   fontSize: '0.7rem',
                   fontWeight: 600,
                   letterSpacing: '0.08em',
                   textTransform: 'uppercase',
-                  color: '#d97706',
                   fontFamily: 'var(--font-mono)',
                 }}
               >
@@ -481,7 +467,7 @@ function ResearchPrinciplesSection() {
                     fontSize: '0.7rem',
                     fontWeight: 500,
                     letterSpacing: '0.08em',
-                    color: 'var(--color-text-disabled)',
+                    color: 'var(--color-text-tertiary)',
                   }}
                 >
                   {index}
@@ -529,13 +515,8 @@ function DisclaimerSection() {
     >
       <div className="content-width" style={{ maxWidth: '1200px' }}>
         <div
-          className="flex flex-col sm:flex-row items-start sm:items-center gap-5 p-6 rounded"
-          style={{
-            border: '1px solid #e9ecef',
-            borderLeft: '3px solid #0d9488',
-            borderRadius: 'var(--radius-lg)',
-            background: 'var(--color-surface)',
-          }}
+          className="flex flex-col sm:flex-row items-start sm:items-center gap-5 p-6 rounded border border-neutral-200 border-l-[3px] border-l-teal-600 bg-surface"
+          style={{ borderRadius: 'var(--radius-lg)' }}
         >
           <div
             className="shrink-0 flex items-center justify-center w-9 h-9 rounded"

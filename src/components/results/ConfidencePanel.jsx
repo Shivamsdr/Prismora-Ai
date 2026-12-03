@@ -9,21 +9,21 @@ export default function ConfidencePanel({ confidence }) {
   return (
     <section
       aria-labelledby="confidence-panel-heading"
-      className="rounded-xl border border-neutral-200 bg-white p-5 sm:p-6 shadow-sm flex flex-col gap-4"
+      className="rounded-xl border border-neutral-200 bg-surface p-5 sm:p-6 shadow-sm flex flex-col gap-4"
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className="font-mono text-2xs text-neutral-400">02</span>
+          <span className="font-mono text-2xs text-neutral-700">02</span>
           <div className="w-3 h-px bg-neutral-300" />
           <h2
             id="confidence-panel-heading"
-            className="text-sm font-semibold text-navy-600"
+            className="text-sm font-semibold text-heading"
           >
             Model Confidence
           </h2>
         </div>
 
-        <span className="font-mono text-sm font-semibold text-navy-600">
+        <span className="font-mono text-sm font-semibold text-heading">
           {hasConfidence ? `${confidence.toFixed(1)}%` : 'Confidence unavailable'}
         </span>
       </div>
@@ -43,7 +43,7 @@ export default function ConfidencePanel({ confidence }) {
               style={{ width: `${Math.min(100, Math.max(0, confidence))}%` }}
             />
           </div>
-          <div className="flex justify-between font-mono text-2xs text-neutral-400">
+          <div className="flex justify-between font-mono text-2xs text-neutral-700">
             <span>0%</span>
             <span>50%</span>
             <span>100%</span>

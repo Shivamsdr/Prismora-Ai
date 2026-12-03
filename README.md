@@ -83,12 +83,13 @@ prismora-ai/
 │   │   └── icons/         # Custom SVG icon assets
 │   │
 │   ├── components/
-│   │   ├── layout/        # App shell: Navbar, Sidebar, Footer, PageWrapper
-│   │   ├── common/        # Shared primitives: Button, Badge, Card, Modal, etc.
+│   │   ├── layout/        # App shell: Navbar, WorkspaceHeader, WorkspaceLayout, Footer
+│   │   ├── common/        # Shared primitives: SkipLink, Tabs, ThemeToggle, ScanVisual, RetinaVisual
 │   │   ├── upload/        # Image upload & dropzone components
 │   │   ├── results/       # Analysis result display components
-│   │   ├── dashboard/     # Dashboard-specific widgets
-│   │   └── auth/          # Login form and auth-related UI
+│   │   ├── history/       # Local history filters, list, and confirmation dialog
+│   │   ├── xai/           # Explainable AI viewer, Grad-CAM overlay, opacity & zoom controls
+│   │   └── dashboard/     # Dashboard-specific widgets (ScanThumb, RetinaThumb)
 │   │
 │   ├── pages/             # Route-level page components
 │   │   ├── Home.jsx
@@ -97,22 +98,24 @@ prismora-ai/
 │   │   ├── ChestAnalysis.jsx
 │   │   ├── RetinalAnalysis.jsx
 │   │   ├── Results.jsx
+│   │   ├── ExplainableViewer.jsx
 │   │   ├── History.jsx
 │   │   ├── Research.jsx
 │   │   └── About.jsx
 │   │
 │   ├── routes/
-│   │   └── index.jsx      # Centralised React Router configuration
+│   │   └── index.jsx      # Centralised React Router configuration + SkipLink + NotFound
 │   │
 │   ├── services/          # API communication layer
 │   │   ├── api.js         # Axios/fetch base client + interceptors
 │   │   ├── chestService.js
 │   │   ├── retinaService.js
+│   │   ├── resultService.js
 │   │   └── historyService.js
 │   │
-│   ├── hooks/             # Custom React hooks
+│   ├── hooks/             # Custom React hooks (useHistory, useImageUpload, useRovingTabs)
 │   ├── utils/             # Pure utility functions
-│   ├── context/           # React context providers
+│   ├── context/           # React context providers (ThemeContext)
 │   │
 │   ├── styles/
 │   │   └── globals.css    # CSS reset, design tokens, global typography
@@ -141,22 +144,34 @@ prismora-ai/
 | `/analysis/chest` | ChestAnalysis | Chest X-ray analysis interface |
 | `/analysis/retina` | RetinalAnalysis | Retinal fundus analysis interface |
 | `/results` | Results | Analysis results viewer |
+| `/explainability` | ExplainableViewer | Interactive Grad-CAM XAI viewer |
 | `/history` | History | Session and analysis history |
 | `/research` | Research | Research notes and exports |
 | `/about` | About | Project information |
 
 ---
 
+## Accessibility & Theme Support
+
+- **WCAG 2.1 AA Contrast & Typography:** Informational text, links, buttons, and status badges meet ≥ 4.5:1 contrast in both themes with a minimum `11px` (`2xs`) font size. Status/class indicators pair icons or text labels with colour.
+- **Reduced Motion:** Respects `@media (prefers-reduced-motion: reduce)` across animations, transitions, and smooth scrolling, with `motion-reduce:animate-none` and `role="status"` / `aria-live="polite"` loading labels.
+- **Keyboard Landmarks & Skip Link:** Global `SkipLink` moves focus directly to the single `<main id="main-content">` landmark on every route; mobile menus support `aria-controls` and `Escape` dismissal.
+- **WAI-ARIA Tabs:** Reusable `Tabs` component and `useRovingTabs` hook implement automatic activation (`ArrowLeft`, `ArrowRight`, `Home`, `End`) with `aria-controls` and `role="tabpanel"` in `ExplainableViewer` and `ViewModeTabs`.
+- **Touch Targets:** Interactive controls enforce `44px` minimum dimensions and spacing on coarse pointers via Tailwind's `coarse:` variant (`@media (pointer: coarse)`).
+- **Light & Dark Mode:** `ThemeProvider` (`src/context/ThemeContext.jsx`) + `ThemeToggle` switch between `light` and `dark` (`data-theme` on `<html>`, persisted in `localStorage` under `prismora-theme`, with synchronous pre-paint setup in `index.html`). Medical image and Grad-CAM viewports remain neutral dark in both themes without CSS filters or colour inversion.
+
+---
+
 ## Design System
 
-PRISMORA AI uses a bespoke design language built on Tailwind CSS extended tokens.
+PRISMORA AI uses a bespoke design language built on Tailwind CSS extended tokens and CSS RGB-channel custom properties (`src/styles/globals.css`).
 
-**Colour palette**
-- Primary: Teal 600 `#0d9488`
-- Secondary: Navy 600 `#1e3a5f`
-- Background: Neutral 50 `#f8f9fa`
-- Surface: White `#ffffff`
-- Border: Neutral 200 `#e9ecef`
+**Colour palette (Light / Dark)**
+- Primary accent: Teal 700 `#0f766e` (light) · Teal 300 `#5eead4` (dark)
+- Heading: Navy 600 `#1e3a5f` (light) · Neutral `#eef1f4` (dark)
+- Background: `#f8f9fa` (light) · `#0d1117` (dark)
+- Surface: `#ffffff` (light) · `#161b22` (dark)
+- Border: `#e9ecef` (light) · `#2a313c` (dark)
 
 **Typography**  
 Inter (display + body) · JetBrains Mono (code / data)

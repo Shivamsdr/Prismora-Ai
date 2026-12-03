@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: ['selector', '[data-theme="dark"]'],
   content: [
     './index.html',
     './src/**/*.{js,ts,jsx,tsx}',
@@ -36,21 +37,24 @@ export default {
           900: '#0f1f35',
           950: '#091525',
         },
-        // Neutral surface palette
+        // Neutral surface palette (CSS RGB-channel variables for theme switching)
         neutral: {
-          0:   '#ffffff',
-          50:  '#f8f9fa',
-          100: '#f1f3f5',
-          200: '#e9ecef',
-          300: '#dee2e6',
-          400: '#ced4da',
-          500: '#adb5bd',
-          600: '#6c757d',
-          700: '#495057',
-          800: '#343a40',
-          900: '#212529',
-          950: '#0d1117',
+          0:   'rgb(var(--neutral-0) / <alpha-value>)',
+          50:  'rgb(var(--neutral-50) / <alpha-value>)',
+          100: 'rgb(var(--neutral-100) / <alpha-value>)',
+          200: 'rgb(var(--neutral-200) / <alpha-value>)',
+          300: 'rgb(var(--neutral-300) / <alpha-value>)',
+          400: 'rgb(var(--neutral-400) / <alpha-value>)',
+          500: 'rgb(var(--neutral-500) / <alpha-value>)',
+          600: 'rgb(var(--neutral-600) / <alpha-value>)',
+          700: 'rgb(var(--neutral-700) / <alpha-value>)',
+          800: 'rgb(var(--neutral-800) / <alpha-value>)',
+          900: 'rgb(var(--neutral-900) / <alpha-value>)',
+          950: 'rgb(var(--neutral-950) / <alpha-value>)',
         },
+        surface: 'rgb(var(--surface) / <alpha-value>)',
+        heading: 'rgb(var(--heading) / <alpha-value>)',
+        accent:  'rgb(var(--accent) / <alpha-value>)',
       },
 
       // ─── Typography ───────────────────────────────────────────────────
@@ -77,7 +81,7 @@ export default {
       },
 
       fontSize: {
-        '2xs': ['0.625rem', { lineHeight: '0.875rem' }],
+        '2xs': ['0.6875rem', { lineHeight: '0.9375rem' }],
         xs:   ['0.75rem',  { lineHeight: '1rem'      }],
         sm:   ['0.875rem', { lineHeight: '1.25rem'   }],
         base: ['1rem',     { lineHeight: '1.5rem'    }],
@@ -228,5 +232,7 @@ export default {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    ({ addVariant }) => addVariant('coarse', '@media (pointer: coarse)'),
+  ],
 };

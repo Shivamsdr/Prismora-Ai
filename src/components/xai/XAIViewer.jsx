@@ -1,5 +1,6 @@
-import { useState, useCallback } from 'react';
-import { MODALITIES, ZOOM_MAX, ZOOM_MIN, ZOOM_STEP } from './xaiConfig';
+import { useState, useCallback, useMemo } from 'react';
+import { useRovingTabs } from '@hooks';
+import { MODALITIES, VIEW_MODES, ZOOM_MAX, ZOOM_MIN, ZOOM_STEP } from './xaiConfig';
 import ViewModeTabs from './ViewModeTabs';
 import OpacitySlider from './OpacitySlider';
 import ZoomControls from './ZoomControls';
@@ -27,13 +28,32 @@ export default function XAIViewer({ modality = 'chest', originalImageUrl, gradCa
   const overlayBase = canBlend ? originalImageUrl : overlayUrl;
   const overlayTop = canBlend ? gradCamUrl : undefined;
 
-  const availability = {
-    overlay: Boolean(overlayBase),
-    side: Boolean(originalImageUrl && overlayBase),
-    original: Boolean(originalImageUrl),
-    heatmap: Boolean(gradCamUrl),
-  };
+  const availability = useMemo(
+    () => ({
+      overlay: Boolean(overlayBase),
+      side: Boolean(originalImageUrl && overlayBase),
+      original: Boolean(originalImageUrl),
+      heatmap: Boolean(gradCamUrl),
+    }),
+    [overlayBase, originalImageUrl, gradCamUrl],
+  );
   const activeMode = availability[mode] ? mode : Object.keys(availability).find((k) => availability[k]);
+
+  const tabItems = useMemo(
+    () =>
+      VIEW_MODES.map((m) => ({
+        id: m.id,
+        label: m.label,
+        disabled: !availability[m.id],
+      })),
+    [availability],
+  );
+
+  const { getTabProps, getPanelProps } = useRovingTabs({
+    items: tabItems,
+    activeId: activeMode,
+    onChange: setMode,
+  });
 
   const aside = (
     <aside className="grid content-start gap-4 md:grid-cols-2 xl:grid-cols-1">
@@ -77,8 +97,13 @@ export default function XAIViewer({ modality = 'chest', originalImageUrl, gradCa
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="rounded-xl border border-neutral-200 bg-white p-3 sm:p-4 shadow-sm flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <ViewModeTabs mode={activeMode} onChange={setMode} availability={availability} />
+      <div className="rounded-xl border border-neutral-200 bg-surface p-3 sm:p-4 shadow-sm flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <ViewModeTabs
+          mode={activeMode}
+          onChange={setMode}
+          availability={availability}
+          getTabProps={getTabProps}
+        />
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
           <OpacitySlider value={opacity} onChange={setOpacity} disabled={!opacityActive} />
           <ZoomControls zoom={zoom} onZoomIn={zoomIn} onZoomOut={zoomOut} onReset={reset} />
@@ -86,7 +111,12 @@ export default function XAIViewer({ modality = 'chest', originalImageUrl, gradCa
       </div>
 
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_320px] items-start">
-        <div className={`grid items-start gap-4 ${panels.length > 1 ? 'md:grid-cols-2' : ''}`}>{panels}</div>
+        <div
+          {...getPanelProps()}
+          className={`grid items-start gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded-lg ${panels.length > 1 ? 'md:grid-cols-2' : ''}`}
+        >
+          {panels}
+        </div>
         {aside}
       </div>
     </div>

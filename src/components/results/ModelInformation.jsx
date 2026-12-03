@@ -53,16 +53,16 @@ export default function ModelInformation({ result }) {
   return (
     <section
       aria-labelledby="model-info-heading"
-      className="rounded-xl border border-neutral-200 bg-white shadow-sm overflow-hidden"
+      className="rounded-xl border border-neutral-200 bg-surface shadow-sm overflow-hidden"
     >
       <div className="flex items-center justify-between px-5 py-3.5 border-b border-neutral-200 bg-neutral-100/70">
         <h2
           id="model-info-heading"
-          className="text-sm font-semibold text-navy-600"
+          className="text-sm font-semibold text-heading"
         >
           Model Information
         </h2>
-        <span className="font-mono text-2xs uppercase tracking-wider text-neutral-500">
+        <span className="font-mono text-2xs uppercase tracking-wider text-neutral-700">
           Metadata
         </span>
       </div>
@@ -72,10 +72,10 @@ export default function ModelInformation({ result }) {
           <div
             key={label}
             className={`flex items-start justify-between gap-4 px-5 py-2.5 ${
-              index % 2 === 1 ? 'bg-neutral-50' : 'bg-white'
+              index % 2 === 1 ? 'bg-neutral-50' : 'bg-surface'
             }`}
           >
-            <span className="font-mono text-2xs uppercase tracking-wider text-neutral-500 shrink-0 pt-0.5">
+            <span className="font-mono text-2xs uppercase tracking-wider text-neutral-700 shrink-0 pt-0.5">
               {label}
             </span>
             <span className="font-mono text-xs text-neutral-700 text-right break-all">

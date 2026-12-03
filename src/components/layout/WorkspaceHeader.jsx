@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard, FlaskConical, Eye, History,
   BookOpen, Info, Menu, X, ExternalLink,
 } from 'lucide-react';
+import ThemeToggle from '@components/common/ThemeToggle';
 
 function PrismoraSymbol({ size = 22 }) {
   return (
@@ -31,7 +32,24 @@ const NAV_ITEMS = [
  */
 export default function WorkspaceHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const menuBtnRef = useRef(null);
   const location = useLocation();
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+    function handleKeyDown(e) {
+      if (e.key === 'Escape') {
+        setMobileOpen(false);
+        menuBtnRef.current?.focus();
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileOpen]);
 
   const isActive = (to) =>
     to === '/dashboard'
@@ -65,9 +83,8 @@ export default function WorkspaceHeader() {
                   fontSize: '0.7rem',
                   fontWeight: 700,
                   letterSpacing: '0.16em',
-                  color: 'var(--color-secondary)',
                 }}
-                className="hidden sm:block group-hover:text-teal-600 transition-base"
+                className="hidden sm:block text-heading group-hover:text-accent transition-base"
               >
                 PRISMORA
               </span>
@@ -84,11 +101,11 @@ export default function WorkspaceHeader() {
               className="hidden sm:block"
               style={{
                 fontFamily: 'var(--font-mono)',
-                fontSize: '0.6rem',
+                fontSize: '0.6875rem',
                 fontWeight: 500,
                 letterSpacing: '0.12em',
                 textTransform: 'uppercase',
-                color: 'var(--color-text-disabled)',
+                color: 'var(--color-text-tertiary)',
               }}
             >
               Imaging Workspace
@@ -102,10 +119,10 @@ export default function WorkspaceHeader() {
                 key={to}
                 to={to}
                 className={[
-                  'flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-medium transition-base',
+                  'flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-medium transition-base coarse:min-h-11',
                   isActive(to)
-                    ? 'bg-teal-50 text-teal-700'
-                    : 'text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100',
+                    ? 'bg-teal-50 dark:bg-teal-500/10 text-accent'
+                    : 'text-neutral-700 hover:text-neutral-900 hover:bg-neutral-100',
                 ].join(' ')}
                 style={{ borderRadius: 'var(--radius-md)', fontFamily: 'var(--font-sans)' }}
               >
@@ -115,28 +132,21 @@ export default function WorkspaceHeader() {
             ))}
           </nav>
 
-          {/* ── Right: status pill + public home ────────────── */}
-          <div className="flex items-center gap-3">
+          {/* ── Right: status pill + theme + public home ──── */}
+          <div className="flex items-center gap-2.5 sm:gap-3">
             {/* Research prototype badge */}
             <div
-              className="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded"
-              style={{
-                background: '#fef3c7',
-                border: '1px solid #fcd34d',
-                borderRadius: 'var(--radius-md)',
-              }}
+              className="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700"
+              style={{ borderRadius: 'var(--radius-md)' }}
             >
-              <div
-                className="w-1.5 h-1.5 rounded-full"
-                style={{ background: '#d97706' }}
-              />
+              <div className="w-1.5 h-1.5 rounded-full bg-amber-600 dark:bg-amber-400" />
               <span
+                className="text-amber-800 dark:text-amber-200"
                 style={{
                   fontFamily: 'var(--font-mono)',
-                  fontSize: '0.58rem',
+                  fontSize: '0.6875rem',
                   fontWeight: 600,
                   letterSpacing: '0.1em',
-                  color: '#92400e',
                   textTransform: 'uppercase',
                 }}
               >
@@ -144,13 +154,13 @@ export default function WorkspaceHeader() {
               </span>
             </div>
 
+            <ThemeToggle />
+
             {/* Back to public site */}
             <Link
               to="/"
-              className="hidden md:flex items-center gap-1 text-xs font-medium transition-base"
-              style={{ color: 'var(--color-text-tertiary)', fontFamily: 'var(--font-sans)' }}
-              onMouseEnter={e => e.currentTarget.style.color = 'var(--color-primary)'}
-              onMouseLeave={e => e.currentTarget.style.color = 'var(--color-text-tertiary)'}
+              className="hidden md:flex items-center gap-1 text-xs font-medium text-neutral-700 hover:text-accent transition-base coarse:min-h-11"
+              style={{ fontFamily: 'var(--font-sans)' }}
             >
               <ExternalLink size={11} />
               Home
@@ -158,9 +168,12 @@ export default function WorkspaceHeader() {
 
             {/* Mobile hamburger */}
             <button
-              className="lg:hidden p-1.5 rounded text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100 transition-base"
+              ref={menuBtnRef}
+              type="button"
+              className="lg:hidden inline-flex items-center justify-center p-1.5 rounded text-neutral-700 hover:text-neutral-900 hover:bg-neutral-100 transition-base coarse:min-h-11 coarse:min-w-11"
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileOpen}
+              aria-controls="workspace-mobile-menu"
               onClick={() => setMobileOpen(v => !v)}
               style={{ borderRadius: 'var(--radius-md)' }}
             >
@@ -173,6 +186,7 @@ export default function WorkspaceHeader() {
       {/* ── Mobile nav dropdown ──────────────────────────────── */}
       {mobileOpen && (
         <div
+          id="workspace-mobile-menu"
           className="lg:hidden fixed left-0 right-0 z-dropdown"
           style={{
             top: 'var(--navbar-height)',
@@ -181,17 +195,17 @@ export default function WorkspaceHeader() {
             boxShadow: 'var(--shadow-md)',
           }}
         >
-          <nav className="flex flex-col gap-0.5 p-3" aria-label="Workspace mobile">
+          <nav className="flex flex-col gap-0.5 coarse:gap-2 p-3" aria-label="Workspace mobile">
             {NAV_ITEMS.map(({ label, to, icon: Icon }) => (
               <Link
                 key={to}
                 to={to}
                 onClick={() => setMobileOpen(false)}
                 className={[
-                  'flex items-center gap-2.5 px-3 py-2.5 rounded text-sm font-medium transition-base',
+                  'flex items-center gap-2.5 px-3 py-2.5 rounded text-sm font-medium transition-base coarse:min-h-11',
                   isActive(to)
-                    ? 'bg-teal-50 text-teal-700'
-                    : 'text-neutral-600 hover:text-neutral-900 hover:bg-neutral-50',
+                    ? 'bg-teal-50 dark:bg-teal-500/10 text-accent'
+                    : 'text-neutral-700 hover:text-neutral-900 hover:bg-neutral-50',
                 ].join(' ')}
                 style={{ borderRadius: 'var(--radius-md)' }}
               >
@@ -199,11 +213,12 @@ export default function WorkspaceHeader() {
                 {label}
               </Link>
             ))}
-            <div className="mt-2 pt-2" style={{ borderTop: '1px solid var(--color-border)' }}>
+            <div className="mt-2 pt-2 flex flex-col gap-2" style={{ borderTop: '1px solid var(--color-border)' }}>
+              <ThemeToggle showLabel className="w-full justify-start" />
               <Link
                 to="/"
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-2 px-3 py-2 text-xs text-neutral-400 hover:text-teal-600 transition-base"
+                className="flex items-center gap-2 px-3 py-2 text-xs text-neutral-700 hover:text-accent transition-base coarse:min-h-11"
               >
                 <ExternalLink size={12} />
                 Back to public homepage

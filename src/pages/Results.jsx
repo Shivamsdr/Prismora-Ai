@@ -86,36 +86,40 @@ export default function Results() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             to={sessionId ? '/history' : '/dashboard'}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-600 hover:text-teal-600 transition-base w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-700 hover:text-accent transition-base w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded coarse:min-h-11"
           >
             <ArrowLeft size={13} aria-hidden="true" />
             {sessionId ? 'Back to Analysis History' : 'Back to Workspace'}
           </Link>
 
-          <span className="font-mono text-2xs uppercase tracking-widest text-neutral-500">
+          <span className="font-mono text-2xs uppercase tracking-widest text-neutral-700">
             Results Interface · Staging
           </span>
         </div>
 
         {loading ? (
-          <div className="rounded-xl border border-neutral-200 bg-white p-12 flex items-center justify-center gap-3 text-neutral-500 shadow-sm">
-            <Loader2 size={18} className="animate-spin text-teal-600" aria-hidden="true" />
+          <div
+            role="status"
+            aria-live="polite"
+            className="rounded-xl border border-neutral-200 bg-surface p-12 flex items-center justify-center gap-3 text-neutral-700 shadow-sm"
+          >
+            <Loader2 size={18} className="animate-spin motion-reduce:animate-none text-accent" aria-hidden="true" />
             <span className="text-sm">Loading analysis record…</span>
           </div>
         ) : loadError ? (
           <div
             role="alert"
-            className="rounded-xl border border-red-200 bg-red-50 p-6 flex flex-col gap-3"
+            className="rounded-xl border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/40 p-6 flex flex-col gap-3"
           >
-            <div className="flex items-center gap-2 text-red-800">
+            <div className="flex items-center gap-2 text-red-800 dark:text-red-200">
               <AlertCircle size={18} aria-hidden="true" />
               <h1 className="text-sm font-semibold">Unable to load analysis record</h1>
             </div>
-            <p className="text-xs text-red-700 leading-relaxed">{loadError}</p>
+            <p className="text-xs text-red-700 dark:text-red-300 leading-relaxed">{loadError}</p>
             <div>
               <Link
                 to="/history"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-red-800 underline underline-offset-2"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-red-800 dark:text-red-200 underline underline-offset-2 coarse:min-h-11"
               >
                 Return to Analysis History
               </Link>
@@ -146,7 +150,7 @@ export default function Results() {
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <Link
                 to={result.modality === 'retina' ? '/analysis/retina' : '/analysis/chest'}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md text-xs sm:text-sm font-semibold bg-teal-600 text-white hover:bg-teal-700 transition-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md text-xs sm:text-sm font-semibold bg-teal-700 text-white hover:bg-teal-800 transition-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 coarse:min-h-11"
               >
                 {result.modality === 'retina' ? (
                   <Eye size={14} aria-hidden="true" />
@@ -158,7 +162,7 @@ export default function Results() {
 
               <Link
                 to="/dashboard"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md text-xs sm:text-sm font-medium border border-neutral-300 bg-white text-neutral-800 hover:border-teal-600 hover:text-teal-700 transition-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md text-xs sm:text-sm font-medium border border-neutral-300 bg-surface text-neutral-800 hover:border-teal-600 dark:hover:border-teal-400 hover:text-accent transition-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 coarse:min-h-11"
               >
                 <LayoutDashboard size={14} aria-hidden="true" />
                 Return to Dashboard
@@ -182,12 +186,12 @@ function StagingResultsState({ missingId }) {
       <section className="flex flex-col gap-3">
         <div className="flex items-center gap-2.5">
           <div className="w-5 h-px bg-teal-600" />
-          <span className="font-mono text-2xs font-medium uppercase tracking-widest text-teal-700">
+          <span className="font-mono text-2xs font-medium uppercase tracking-widest text-accent">
             Analysis Output · Pending Backend
           </span>
         </div>
 
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-navy-600">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-heading">
           Analysis Results
         </h1>
         <p className="text-sm sm:text-base text-neutral-700 max-w-2xl leading-relaxed">
@@ -199,21 +203,21 @@ function StagingResultsState({ missingId }) {
       </section>
 
       {/* Main Staging Panel */}
-      <section className="rounded-xl border border-neutral-200 bg-white p-6 sm:p-8 shadow-sm flex flex-col gap-6">
+      <section className="rounded-xl border border-neutral-200 bg-surface p-6 sm:p-8 shadow-sm flex flex-col gap-6">
         <div className="flex flex-col sm:flex-row sm:items-start gap-4">
-          <div className="shrink-0 flex items-center justify-center w-10 h-10 rounded-lg bg-teal-50 border border-teal-200 text-teal-700">
+          <div className="shrink-0 flex items-center justify-center w-10 h-10 rounded-lg bg-teal-50 dark:bg-teal-500/10 border border-teal-200 dark:border-teal-700 text-accent">
             <Info size={18} aria-hidden="true" />
           </div>
 
           <div className="flex-1 flex flex-col gap-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-base sm:text-lg font-bold text-navy-600">
+              <h2 className="text-base sm:text-lg font-bold text-heading">
                 {missingId
                   ? 'Analysis record not found'
                   : 'Analysis results will appear here once the backend and trained models are connected.'}
               </h2>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-amber-50 border border-amber-300 font-mono text-2xs font-semibold uppercase tracking-wider text-amber-800">
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-600" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700 font-mono text-2xs font-semibold uppercase tracking-wider text-amber-800 dark:text-amber-200">
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-600 dark:bg-amber-400" aria-hidden="true" />
                 Awaiting Inference
               </span>
             </div>
@@ -230,7 +234,7 @@ function StagingResultsState({ missingId }) {
         <div className="pt-5 border-t border-neutral-200 flex flex-wrap items-center gap-3">
           <Link
             to="/analysis/chest"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md text-xs sm:text-sm font-semibold bg-teal-600 text-white hover:bg-teal-700 transition-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md text-xs sm:text-sm font-semibold bg-teal-700 text-white hover:bg-teal-800 transition-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 coarse:min-h-11"
           >
             <FlaskConical size={14} aria-hidden="true" />
             Back to Chest X-ray Analysis
@@ -238,7 +242,7 @@ function StagingResultsState({ missingId }) {
 
           <Link
             to="/analysis/retina"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md text-xs sm:text-sm font-medium border border-neutral-300 bg-white text-neutral-800 hover:border-teal-600 hover:text-teal-700 transition-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md text-xs sm:text-sm font-medium border border-neutral-300 bg-surface text-neutral-800 hover:border-teal-600 dark:hover:border-teal-400 hover:text-accent transition-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 coarse:min-h-11"
           >
             <Eye size={14} aria-hidden="true" />
             Back to Retinal Analysis
@@ -246,7 +250,7 @@ function StagingResultsState({ missingId }) {
 
           <Link
             to="/dashboard"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md text-xs sm:text-sm font-medium border border-neutral-200 bg-neutral-50 text-neutral-700 hover:border-neutral-300 hover:text-navy-600 transition-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md text-xs sm:text-sm font-medium border border-neutral-200 bg-neutral-50 text-neutral-700 hover:border-neutral-300 hover:text-heading transition-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 coarse:min-h-11"
           >
             <LayoutDashboard size={14} aria-hidden="true" />
             Return to Dashboard
@@ -275,10 +279,10 @@ function StagingResultsState({ missingId }) {
         ].map((item) => (
           <div
             key={item.index}
-            className="rounded-xl border border-neutral-200 bg-white p-5 flex flex-col gap-2"
+            className="rounded-xl border border-neutral-200 bg-surface p-5 flex flex-col gap-2"
           >
-            <span className="font-mono text-2xs text-neutral-400">{item.index}</span>
-            <h3 className="text-sm font-semibold text-navy-600">{item.title}</h3>
+            <span className="font-mono text-2xs text-neutral-700">{item.index}</span>
+            <h3 className="text-sm font-semibold text-heading">{item.title}</h3>
             <p className="text-xs leading-relaxed text-neutral-600">{item.text}</p>
           </div>
         ))}
@@ -289,9 +293,9 @@ function StagingResultsState({ missingId }) {
 
 function ResultsDisclaimer() {
   return (
-    <div className="rounded-lg border border-neutral-200 border-l-[3px] border-l-teal-600 bg-white px-5 py-4">
+    <div className="rounded-lg border border-neutral-200 border-l-[3px] border-l-teal-600 bg-surface px-5 py-4">
       <p className="text-xs leading-relaxed text-neutral-600">
-        <strong className="font-semibold text-navy-600">Research Prototype Disclaimer.</strong>{' '}
+        <strong className="font-semibold text-heading">Research Prototype Disclaimer.</strong>{' '}
         PRISMORA AI is an academic research prototype and is not clinically validated. Outputs are
         intended solely for research and educational exploration, model confidence is not diagnostic
         certainty, and Grad-CAM visualizations are not proof of medical correctness. Always consult

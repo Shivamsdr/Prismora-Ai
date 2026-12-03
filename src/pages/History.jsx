@@ -62,7 +62,7 @@ export default function History() {
         <section className="flex flex-col gap-3">
           <Link
             to="/dashboard"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-600 hover:text-teal-600 transition-base w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-700 hover:text-accent transition-base w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded coarse:min-h-11"
           >
             <ArrowLeft size={13} aria-hidden="true" />
             Back to Workspace
@@ -70,13 +70,13 @@ export default function History() {
 
           <div className="flex items-center gap-2.5 mt-1">
             <div className="w-5 h-px bg-teal-600" />
-            <span className="font-mono text-2xs font-medium uppercase tracking-widest text-teal-700">
+            <span className="font-mono text-2xs font-medium uppercase tracking-widest text-accent">
               Local Storage · IndexedDB
             </span>
           </div>
 
           <div className="flex flex-col gap-2">
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-navy-600">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-heading">
               Analysis History
             </h1>
             <p className="text-sm sm:text-base text-neutral-700 max-w-2xl leading-relaxed">
@@ -101,15 +101,15 @@ export default function History() {
         {(error || actionError) && (
           <div
             role="alert"
-            className="flex items-start justify-between gap-3 px-4 py-3 rounded-lg border border-red-200 bg-red-50 text-red-800"
+            className="flex items-start justify-between gap-3 px-4 py-3 rounded-lg border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/40 text-red-800 dark:text-red-200"
           >
             <div className="flex items-start gap-2.5">
-              <AlertCircle size={16} className="shrink-0 mt-0.5 text-red-600" aria-hidden="true" />
+              <AlertCircle size={16} className="shrink-0 mt-0.5 text-red-600 dark:text-red-400" aria-hidden="true" />
               <div className="flex flex-col gap-0.5">
-                <span className="text-xs font-semibold text-red-900">
+                <span className="text-xs font-semibold text-red-900 dark:text-red-100">
                   Local Storage Error
                 </span>
-                <p className="text-xs text-red-700 leading-relaxed">
+                <p className="text-xs text-red-700 dark:text-red-300 leading-relaxed">
                   {(error || actionError)?.message ||
                     'An IndexedDB error occurred while accessing local analysis history.'}
                 </p>
@@ -121,7 +121,7 @@ export default function History() {
                 <button
                   type="button"
                   onClick={refresh}
-                  className="text-xs font-semibold text-red-800 underline underline-offset-2"
+                  className="inline-flex items-center justify-center text-xs font-semibold text-red-800 dark:text-red-200 underline underline-offset-2 coarse:min-h-11 coarse:min-w-11"
                 >
                   Retry
                 </button>
@@ -131,7 +131,7 @@ export default function History() {
                   type="button"
                   onClick={clearActionError}
                   aria-label="Dismiss storage error"
-                  className="p-1 rounded text-red-600 hover:bg-red-100 transition-base"
+                  className="inline-flex items-center justify-center p-1 rounded text-red-700 dark:text-red-300 hover:bg-red-100 dark:hover:bg-red-900/40 transition-base coarse:min-h-11 coarse:min-w-11"
                 >
                   <X size={14} />
                 </button>
@@ -152,10 +152,14 @@ export default function History() {
             onRequestClearAll={() => setConfirmClearOpen(true)}
           />
 
-          <div className="rounded-xl border border-neutral-200 bg-white shadow-sm overflow-hidden">
+          <div className="rounded-xl border border-neutral-200 bg-surface shadow-sm overflow-hidden">
             {loading ? (
-              <div className="flex items-center justify-center gap-3 py-14 text-neutral-500">
-                <Loader2 size={16} className="animate-spin text-teal-600" aria-hidden="true" />
+              <div
+                role="status"
+                aria-live="polite"
+                className="flex items-center justify-center gap-3 py-14 text-neutral-700"
+              >
+                <Loader2 size={16} className="animate-spin motion-reduce:animate-none text-accent" aria-hidden="true" />
                 <span className="text-sm">Loading local analysis history…</span>
               </div>
             ) : filteredSessions.length === 0 ? (
@@ -172,12 +176,12 @@ export default function History() {
 
         {/* ── Local Privacy & Research Disclaimer ────────────── */}
         <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="rounded-lg border border-neutral-200 bg-white p-4 flex items-start gap-3">
-            <div className="shrink-0 flex items-center justify-center w-8 h-8 rounded-md bg-teal-50 text-teal-700">
+          <div className="rounded-lg border border-neutral-200 bg-surface p-4 flex items-start gap-3">
+            <div className="shrink-0 flex items-center justify-center w-8 h-8 rounded-md bg-teal-50 dark:bg-teal-500/10 text-accent">
               <Shield size={15} aria-hidden="true" />
             </div>
             <div>
-              <p className="text-xs font-semibold text-navy-600 mb-1">
+              <p className="text-xs font-semibold text-heading mb-1">
                 Local Browser Privacy
               </p>
               <p className="text-xs leading-relaxed text-neutral-600">
@@ -187,8 +191,8 @@ export default function History() {
             </div>
           </div>
 
-          <div className="rounded-lg border border-neutral-200 border-l-[3px] border-l-teal-600 bg-white p-4">
-            <p className="text-xs font-semibold text-navy-600 mb-1">
+          <div className="rounded-lg border border-neutral-200 border-l-[3px] border-l-teal-600 bg-surface p-4">
+            <p className="text-xs font-semibold text-heading mb-1">
               Research Prototype Disclaimer
             </p>
             <p className="text-xs leading-relaxed text-neutral-600">
@@ -212,11 +216,11 @@ export default function History() {
 
 function SummaryCard({ label, value }) {
   return (
-    <div className="rounded-xl border border-neutral-200 bg-white px-5 py-4 shadow-xs flex items-center justify-between gap-4">
-      <span className="font-mono text-2xs uppercase tracking-wider text-neutral-500">
+    <div className="rounded-xl border border-neutral-200 bg-surface px-5 py-4 shadow-xs flex items-center justify-between gap-4">
+      <span className="font-mono text-2xs uppercase tracking-wider text-neutral-700">
         {label}
       </span>
-      <span className="font-mono text-xl font-bold text-navy-600">
+      <span className="font-mono text-xl font-bold text-heading">
         {value}
       </span>
     </div>

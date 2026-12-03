@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, ArrowLeft, ArrowRight } from 'lucide-react';
 import RetinaVisual from '@components/common/RetinaVisual';
+import ThemeToggle from '@components/common/ThemeToggle';
 
 /* ─────────────────────────────────────────────────────────
    LOGIN PAGE — UI-only demonstration.
@@ -58,7 +59,7 @@ export default function Login() {
   }
 
   return (
-    <div className="min-h-screen flex" style={{ background: 'var(--color-bg)' }}>
+    <main id="main-content" tabIndex={-1} className="min-h-screen flex focus:outline-none" style={{ background: 'var(--color-bg)' }}>
 
       {/* ══════════════════════════════════════════════════
           LEFT PANEL — Identity + scientific visual
@@ -68,7 +69,7 @@ export default function Login() {
         style={{
           width: '48%',
           minWidth: '420px',
-          background: 'var(--color-secondary)',
+          background: '#1e3a5f',
           padding: 'clamp(2.5rem,4vw,3.5rem)',
         }}
       >
@@ -150,7 +151,7 @@ export default function Login() {
               fontFamily: 'var(--font-sans)',
               fontSize: '0.9rem',
               lineHeight: 1.65,
-              color: 'rgba(255,255,255,0.6)',
+              color: 'rgba(255,255,255,0.85)',
               maxWidth: '36ch',
             }}
           >
@@ -173,7 +174,7 @@ export default function Login() {
               fontSize: '0.65rem',
               letterSpacing: '0.04em',
               lineHeight: 1.6,
-              color: 'rgba(255,255,255,0.3)',
+              color: 'rgba(255,255,255,0.75)',
             }}
           >
             Research prototype · Not a clinical diagnostic system ·{' '}
@@ -206,17 +207,18 @@ export default function Login() {
         </div>
 
         <div style={{ maxWidth: '380px', width: '100%', margin: '0 auto' }}>
-          {/* Back link */}
-          <Link
-            to="/"
-            className="inline-flex items-center gap-1.5 mb-8 text-xs font-medium transition-base"
-            style={{ color: 'var(--color-text-tertiary)', fontFamily: 'var(--font-sans)' }}
-            onMouseEnter={e => e.currentTarget.style.color = 'var(--color-primary)'}
-            onMouseLeave={e => e.currentTarget.style.color = 'var(--color-text-tertiary)'}
-          >
-            <ArrowLeft size={13} />
-            Back to home
-          </Link>
+          {/* Back link + Theme toggle */}
+          <div className="flex items-center justify-between gap-3 mb-8">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-700 hover:text-accent transition-base coarse:min-h-11"
+              style={{ fontFamily: 'var(--font-sans)' }}
+            >
+              <ArrowLeft size={13} />
+              Back to home
+            </Link>
+            <ThemeToggle />
+          </div>
 
           {/* Form header */}
           <div className="mb-7">
@@ -224,7 +226,7 @@ export default function Login() {
               <div className="w-5 h-px" style={{ background: 'var(--color-primary)' }} />
               <span
                 className="label-caps"
-                style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-primary)' }}
+                style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-primary-dark)' }}
               >
                 Account
               </span>
@@ -247,7 +249,7 @@ export default function Login() {
                 type="button"
                 onClick={handleContinue}
                 className="font-medium underline underline-offset-2 transition-base"
-                style={{ color: 'var(--color-primary)', background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}
+                style={{ color: 'var(--color-primary-dark)', background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}
               >
                 continue without logging in
               </button>
@@ -258,18 +260,23 @@ export default function Login() {
           {/* Notice banner */}
           {notice && (
             <div
-              className="mb-5 p-4 rounded"
-              style={{
-                borderRadius: 'var(--radius-md)',
-                border: `1px solid ${notice.kind === 'warn' ? '#fcd34d' : '#99f6e4'}`,
-                background: notice.kind === 'warn' ? '#fffbeb' : '#f0fdfa',
-              }}
+              className={[
+                'mb-5 p-4 rounded border',
+                notice.kind === 'warn'
+                  ? 'border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40'
+                  : 'border-teal-200 dark:border-teal-700 bg-teal-50 dark:bg-teal-500/10',
+              ].join(' ')}
+              style={{ borderRadius: 'var(--radius-md)' }}
             >
               <p
+                className={
+                  notice.kind === 'warn'
+                    ? 'text-amber-900 dark:text-amber-200'
+                    : 'text-heading'
+                }
                 style={{
                   fontSize: '0.8125rem',
                   lineHeight: 1.6,
-                  color: notice.kind === 'warn' ? '#92400e' : 'var(--color-secondary)',
                   fontFamily: 'var(--font-sans)',
                 }}
               >
@@ -358,18 +365,17 @@ export default function Login() {
                   type="button"
                   aria-label={showPass ? 'Hide password' : 'Show password'}
                   onClick={() => setShowPass(v => !v)}
+                  className="coarse:min-h-11 coarse:min-w-11 inline-flex items-center justify-center"
                   style={{
                     position: 'absolute',
-                    right: '0.75rem',
+                    right: '0.25rem',
                     top: '50%',
                     transform: 'translateY(-50%)',
                     background: 'none',
                     border: 'none',
                     cursor: 'pointer',
-                    color: 'var(--color-text-disabled)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    padding: '2px',
+                    color: 'var(--color-text-tertiary)',
+                    padding: '6px',
                   }}
                 >
                   {showPass ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -381,17 +387,18 @@ export default function Login() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full flex items-center justify-center gap-2 py-2.5 font-semibold text-sm text-white transition-base mt-1"
+              className={[
+                'w-full flex items-center justify-center gap-2 py-2.5 font-semibold text-sm text-white transition-base mt-1 coarse:min-h-11',
+                submitting
+                  ? 'bg-neutral-500 cursor-not-allowed'
+                  : 'bg-teal-700 hover:bg-teal-800 cursor-pointer',
+              ].join(' ')}
               style={{
-                background: submitting ? 'var(--color-text-disabled)' : 'var(--color-primary)',
                 borderRadius: 'var(--radius-md)',
                 border: 'none',
-                cursor: submitting ? 'not-allowed' : 'pointer',
                 fontFamily: 'var(--font-sans)',
                 boxShadow: '0 1px 3px rgb(0 0 0 / 0.12)',
               }}
-              onMouseEnter={e => { if (!submitting) e.currentTarget.style.background = 'var(--color-primary-dark)'; }}
-              onMouseLeave={e => { if (!submitting) e.currentTarget.style.background = 'var(--color-primary)'; }}
             >
               {submitting ? 'Signing in…' : (
                 <>Sign in <ArrowRight size={15} /></>
@@ -402,7 +409,7 @@ export default function Login() {
           {/* Divider */}
           <div className="flex items-center gap-3 my-5">
             <div className="flex-1 h-px" style={{ background: 'var(--color-border)' }} />
-            <span style={{ fontSize: '0.75rem', color: 'var(--color-text-disabled)', fontFamily: 'var(--font-mono)' }}>
+            <span style={{ fontSize: '0.75rem', color: 'var(--color-text-tertiary)', fontFamily: 'var(--font-mono)' }}>
               or
             </span>
             <div className="flex-1 h-px" style={{ background: 'var(--color-border)' }} />
@@ -412,17 +419,11 @@ export default function Login() {
           <button
             type="button"
             onClick={handleContinue}
-            className="w-full flex items-center justify-center gap-2 py-2.5 text-sm font-medium transition-base"
+            className="w-full flex items-center justify-center gap-2 py-2.5 text-sm font-medium border border-neutral-300 bg-surface text-neutral-700 hover:border-teal-600 dark:hover:border-teal-400 hover:text-accent transition-base coarse:min-h-11 cursor-pointer"
             style={{
               borderRadius: 'var(--radius-md)',
-              border: '1px solid var(--color-border-strong)',
-              background: 'var(--color-surface)',
-              color: 'var(--color-text-secondary)',
-              cursor: 'pointer',
               fontFamily: 'var(--font-sans)',
             }}
-            onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--color-primary)'; e.currentTarget.style.color = 'var(--color-primary)'; }}
-            onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--color-border-strong)'; e.currentTarget.style.color = 'var(--color-text-secondary)'; }}
           >
             Continue without login
             <ArrowRight size={15} />
@@ -454,6 +455,6 @@ export default function Login() {
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

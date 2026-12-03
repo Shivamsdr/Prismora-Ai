@@ -27,19 +27,19 @@ export default function ResultsHeader({ result }) {
     .join(' · ');
 
   return (
-    <header className="rounded-xl border border-neutral-200 bg-white p-5 sm:p-6 shadow-sm flex flex-col gap-4">
+    <header className="rounded-xl border border-neutral-200 bg-surface p-5 sm:p-6 shadow-sm flex flex-col gap-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex flex-col gap-2">
           <div className="flex items-center gap-2">
-            <div className="flex items-center justify-center w-7 h-7 rounded-md bg-teal-50 text-teal-600">
+            <div className="flex items-center justify-center w-7 h-7 rounded-md bg-teal-50 dark:bg-teal-500/10 text-accent">
               <ModalityIcon size={14} aria-hidden="true" />
             </div>
-            <span className="font-mono text-2xs font-semibold uppercase tracking-widest text-teal-700">
+            <span className="font-mono text-2xs font-semibold uppercase tracking-widest text-accent">
               {modalityLabel}
             </span>
           </div>
 
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-navy-600">
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-heading">
             {result.title || `${modalityLabel} Analysis`}
           </h1>
         </div>
@@ -63,7 +63,7 @@ export default function ResultsHeader({ result }) {
 function MetaItem({ label, value, mono = false }) {
   return (
     <div className="flex flex-col gap-0.5">
-      <span className="font-mono text-2xs uppercase tracking-wider text-neutral-500">
+      <span className="font-mono text-2xs uppercase tracking-wider text-neutral-700">
         {label}
       </span>
       <span

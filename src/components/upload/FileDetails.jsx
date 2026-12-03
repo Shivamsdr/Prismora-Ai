@@ -25,15 +25,15 @@ export default function FileDetails({ file, dimensions }) {
   }
 
   return (
-    <div className="rounded-md border border-neutral-200 overflow-hidden bg-white">
+    <div className="rounded-md border border-neutral-200 overflow-hidden bg-surface">
       {rows.map(({ label, value }, index) => (
         <div
           key={label}
           className={`flex items-start gap-3 px-3.5 py-2 ${
             index < rows.length - 1 ? 'border-b border-neutral-200' : ''
-          } ${index % 2 === 1 ? 'bg-neutral-100/70' : 'bg-white'}`}
+          } ${index % 2 === 1 ? 'bg-neutral-100/70' : 'bg-surface'}`}
         >
-          <span className="font-mono text-2xs uppercase tracking-wider text-neutral-500 w-24 shrink-0 pt-0.5">
+          <span className="font-mono text-2xs uppercase tracking-wider text-neutral-700 w-24 shrink-0 pt-0.5">
             {label}
           </span>
           <span

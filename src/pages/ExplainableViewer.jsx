@@ -5,8 +5,9 @@ import WorkspaceLayout from '@components/layout/WorkspaceLayout';
 import ResultsHeader from '@components/results/ResultsHeader';
 import ModelInformation from '@components/results/ModelInformation';
 import { getSession } from '@services/historyService';
-import XAIViewer from '../components/xai/XAIViewer';
-import { MODALITIES } from '../components/xai/xaiConfig';
+import XAIViewer from '@components/xai/XAIViewer';
+import { MODALITIES } from '@components/xai/xaiConfig';
+import Tabs from '@components/common/Tabs';
 
 /**
  * /explainability[?id=<sessionId>]
@@ -49,6 +50,19 @@ export default function ExplainableViewer() {
 
   const [fallbackModality, setFallbackModality] = useState('chest');
   const modality = result?.modality ?? fallbackModality;
+  const modalityTabs = Object.entries(MODALITIES).map(([id, m]) => ({ id, label: m.label }));
+
+  const viewer = (
+    <XAIViewer
+      key={`${modality}-${result?.sessionId ?? result?.id ?? 'none'}`}
+      modality={modality}
+      filename={result?.filename}
+      originalImageUrl={result?.originalImageUrl}
+      gradCamUrl={result?.gradCamUrl}
+      overlayUrl={result?.overlayUrl}
+      gradCamAvailable={result?.gradCamAvailable}
+    />
+  );
 
   return (
     <WorkspaceLayout>
@@ -56,29 +70,32 @@ export default function ExplainableViewer() {
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="flex flex-col gap-1.5">
             <div className="flex items-center gap-2">
-              <span className="font-mono text-2xs uppercase tracking-widest text-teal-700">Explainability</span>
+              <span className="font-mono text-2xs uppercase tracking-widest text-accent">Explainability</span>
               <div className="w-3 h-px bg-neutral-300" />
-              <span className="font-mono text-2xs uppercase tracking-widest text-neutral-500">XAI Viewer</span>
+              <span className="font-mono text-2xs uppercase tracking-widest text-neutral-700">XAI Viewer</span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-navy-600">Visual Explainability Viewer</h1>
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-heading">Visual Explainability Viewer</h1>
             <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed max-w-2xl">
               Inspect Grad-CAM model attention alongside the original image.
             </p>
           </div>
           <Link
             to={backId ? `/results?id=${encodeURIComponent(backId)}` : '/results'}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded text-xs font-medium border border-neutral-300 bg-white text-neutral-700 hover:border-teal-600 hover:text-teal-700 transition-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+            className="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded text-xs font-medium border border-neutral-300 bg-surface text-neutral-700 hover:border-teal-600 dark:hover:border-teal-400 hover:text-accent transition-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 coarse:min-h-11"
           >
             <ArrowLeft size={12} aria-hidden="true" /> Back to results
           </Link>
         </div>
 
         {waiting ? (
-          <p role="status" className="font-mono text-xs text-neutral-500">Loading local analysis record…</p>
+          <p role="status" className="font-mono text-xs text-neutral-700">Loading local analysis record…</p>
         ) : (
           <>
             {result ? (
-              <ResultsHeader result={result} />
+              <>
+                <ResultsHeader result={result} />
+                {viewer}
+              </>
             ) : (
               <div className="flex flex-col gap-3">
                 {id && (
@@ -88,34 +105,16 @@ export default function ExplainableViewer() {
                       : `No local record found for ID: ${id}`}
                   </p>
                 )}
-                <div role="tablist" aria-label="Modality" className="inline-flex self-start gap-1 rounded-md border border-neutral-200 bg-neutral-50 p-1">
-                  {Object.entries(MODALITIES).map(([k, m]) => (
-                    <button
-                      key={k}
-                      role="tab"
-                      type="button"
-                      aria-selected={modality === k}
-                      onClick={() => setFallbackModality(k)}
-                      className={`px-3 py-1.5 rounded text-xs font-medium transition-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 ${
-                        modality === k ? 'bg-navy-600 text-white shadow-xs' : 'text-neutral-600 hover:text-navy-600'
-                      }`}
-                    >
-                      {m.label}
-                    </button>
-                  ))}
-                </div>
+                <Tabs
+                  tabs={modalityTabs}
+                  activeId={modality}
+                  onChange={setFallbackModality}
+                  ariaLabel="Modality"
+                >
+                  {viewer}
+                </Tabs>
               </div>
             )}
-
-            <XAIViewer
-              key={`${modality}-${result?.sessionId ?? result?.id ?? 'none'}`}
-              modality={modality}
-              filename={result?.filename}
-              originalImageUrl={result?.originalImageUrl}
-              gradCamUrl={result?.gradCamUrl}
-              overlayUrl={result?.overlayUrl}
-              gradCamAvailable={result?.gradCamAvailable}
-            />
 
             {result && <ModelInformation result={result} />}
           </>

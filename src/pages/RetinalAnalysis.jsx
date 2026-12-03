@@ -86,7 +86,7 @@ export default function RetinalAnalysis() {
         <section className="flex flex-col gap-3">
           <Link
             to="/dashboard"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-600 hover:text-teal-600 transition-base w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-700 hover:text-accent transition-base w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded coarse:min-h-11"
           >
             <ArrowLeft size={13} aria-hidden="true" />
             Back to Workspace
@@ -94,13 +94,13 @@ export default function RetinalAnalysis() {
 
           <div className="flex items-center gap-2.5 mt-1">
             <div className="w-5 h-px bg-teal-600" />
-            <span className="font-mono text-2xs font-medium uppercase tracking-widest text-teal-700">
+            <span className="font-mono text-2xs font-medium uppercase tracking-widest text-accent">
               Modality 02 · Retinal Fundus
             </span>
           </div>
 
           <div className="flex flex-col gap-2">
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-navy-600">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-heading">
               Retinal Fundus Analysis
             </h1>
             <p className="text-sm sm:text-base text-neutral-700 max-w-3xl leading-relaxed">
@@ -127,17 +127,17 @@ export default function RetinalAnalysis() {
 
             <UploadError message={error} onDismiss={clearError} />
 
-            <div className="rounded-xl border border-neutral-200 bg-white p-5 sm:p-6 shadow-sm flex flex-col gap-5">
+            <div className="rounded-xl border border-neutral-200 bg-surface p-5 sm:p-6 shadow-sm flex flex-col gap-5">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-2xs text-neutral-400">01</span>
+                  <span className="font-mono text-2xs text-neutral-700">01</span>
                   <div className="w-3 h-px bg-neutral-300" />
-                  <h2 className="text-sm font-semibold text-navy-600">
+                  <h2 className="text-sm font-semibold text-heading">
                     Fundus Photograph Input
                   </h2>
                 </div>
                 {hasFile && (
-                  <span className="font-mono text-2xs uppercase tracking-wider text-teal-700">
+                  <span className="font-mono text-2xs uppercase tracking-wider text-accent">
                     Image Ready
                   </span>
                 )}
@@ -164,7 +164,7 @@ export default function RetinalAnalysis() {
 
               {/* Action Bar */}
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-4 border-t border-neutral-200">
-                <p className="font-mono text-2xs text-neutral-500">
+                <p className="font-mono text-2xs text-neutral-700">
                   {hasFile
                     ? 'Ready for local pre-check. No DR grade is generated in this phase.'
                     : 'Select a valid JPG, JPEG, or PNG image (max 10 MB) to enable grading.'}
@@ -175,16 +175,16 @@ export default function RetinalAnalysis() {
                   onClick={handleAnalyse}
                   disabled={!hasFile || isAnalyzing}
                   className={[
-                    'inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md text-sm font-semibold transition-base',
+                    'inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md text-sm font-semibold transition-base coarse:min-h-11 coarse:min-w-11',
                     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2',
                     !hasFile || isAnalyzing
-                      ? 'bg-neutral-200 text-neutral-500 cursor-not-allowed'
-                      : 'bg-teal-600 text-white hover:bg-teal-700 shadow-xs cursor-pointer',
+                      ? 'bg-neutral-200 text-neutral-600 cursor-not-allowed'
+                      : 'bg-teal-700 text-white hover:bg-teal-800 shadow-xs cursor-pointer',
                   ].join(' ')}
                 >
                   {isAnalyzing ? (
                     <>
-                      <Loader2 size={15} className="animate-spin" aria-hidden="true" />
+                      <Loader2 size={15} className="animate-spin motion-reduce:animate-none" aria-hidden="true" />
                       Preparing grading…
                     </>
                   ) : (
@@ -194,6 +194,9 @@ export default function RetinalAnalysis() {
                     </>
                   )}
                 </button>
+                <span role="status" aria-live="polite" className="sr-only">
+                  {isAnalyzing ? 'Preparing grading…' : ''}
+                </span>
               </div>
             </div>
 
@@ -215,8 +218,8 @@ export default function RetinalAnalysis() {
 
             <DRGradeReference />
 
-            <div className="rounded-lg border border-neutral-200 border-l-[3px] border-l-teal-600 bg-white p-4">
-              <p className="text-xs font-semibold text-navy-600 mb-1">
+            <div className="rounded-lg border border-neutral-200 border-l-[3px] border-l-teal-600 bg-surface p-4">
+              <p className="text-xs font-semibold text-heading mb-1">
                 Research Prototype Notice
               </p>
               <p className="text-xs leading-relaxed text-neutral-600">

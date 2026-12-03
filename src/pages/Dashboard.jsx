@@ -42,11 +42,11 @@ function WelcomeSection() {
         <span
           style={{
             fontFamily: 'var(--font-mono)',
-            fontSize: '0.6rem',
+            fontSize: '0.6875rem',
             fontWeight: 500,
             letterSpacing: '0.12em',
             textTransform: 'uppercase',
-            color: 'var(--color-text-disabled)',
+            color: 'var(--color-text-tertiary)',
           }}
         >
           Platform Version 1.0 / Research Staging
@@ -84,31 +84,21 @@ function WelcomeSection() {
         <div className="flex flex-wrap gap-2 shrink-0">
           <Link
             to="/analysis/chest"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium transition-base"
+            className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-medium transition-base coarse:min-h-11 coarse:min-w-11 bg-teal-50 dark:bg-teal-500/10 text-accent border border-teal-200 dark:border-teal-700 hover:bg-teal-100 dark:hover:bg-teal-500/20"
             style={{
-              background: 'var(--color-primary-subtle)',
-              color: 'var(--color-primary-dark)',
-              border: '1px solid #99f6e4',
               borderRadius: 'var(--radius-md)',
               fontFamily: 'var(--font-sans)',
             }}
-            onMouseEnter={e => e.currentTarget.style.background = '#ccfbf1'}
-            onMouseLeave={e => e.currentTarget.style.background = 'var(--color-primary-subtle)'}
           >
             <FlaskConical size={12} /> Chest X-ray
           </Link>
           <Link
             to="/analysis/retina"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium transition-base"
+            className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-medium transition-base coarse:min-h-11 coarse:min-w-11 bg-teal-50 dark:bg-teal-500/10 text-accent border border-teal-200 dark:border-teal-700 hover:bg-teal-100 dark:hover:bg-teal-500/20"
             style={{
-              background: 'var(--color-primary-subtle)',
-              color: 'var(--color-primary-dark)',
-              border: '1px solid #99f6e4',
               borderRadius: 'var(--radius-md)',
               fontFamily: 'var(--font-sans)',
             }}
-            onMouseEnter={e => e.currentTarget.style.background = '#ccfbf1'}
-            onMouseLeave={e => e.currentTarget.style.background = 'var(--color-primary-subtle)'}
           >
             <Eye size={12} /> Retinal Imaging
           </Link>
@@ -156,11 +146,11 @@ function ModalityWorkspace() {
           description="Five-grade diabetic retinopathy severity classification from retinal fundus images."
           visual={<RetinaThumb />}
           gradeScale={[
-            { label: 'No DR',           color: '#059669' },
-            { label: 'Mild',            color: '#0d9488' },
-            { label: 'Moderate',        color: '#d97706' },
-            { label: 'Severe',          color: '#ea580c' },
-            { label: 'Proliferative',   color: '#dc2626' },
+            { label: 'No DR',         dotClass: 'bg-emerald-600 dark:bg-emerald-400', badgeClass: 'border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300' },
+            { label: 'Mild',          dotClass: 'bg-teal-600 dark:bg-teal-400',       badgeClass: 'border-teal-200 dark:border-teal-800 bg-teal-50 dark:bg-teal-500/10 text-teal-700 dark:text-teal-300' },
+            { label: 'Moderate',      dotClass: 'bg-amber-600 dark:bg-amber-400',     badgeClass: 'border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300' },
+            { label: 'Severe',        dotClass: 'bg-orange-600 dark:bg-orange-400',   badgeClass: 'border-orange-200 dark:border-orange-800 bg-orange-50 dark:bg-orange-950/40 text-orange-800 dark:text-orange-300' },
+            { label: 'Proliferative', dotClass: 'bg-red-600 dark:bg-red-400',         badgeClass: 'border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/40 text-red-800 dark:text-red-300' },
           ]}
           details={[
             { label: 'Task',    value: 'DR Severity · 5 Grades'       },
@@ -183,16 +173,11 @@ function ModalityPanel({
 }) {
   return (
     <article
-      className="flex flex-col gap-0 h-full transition-base"
+      className="flex flex-col gap-0 h-full transition-base bg-surface border border-neutral-200 hover:border-teal-300 dark:hover:border-teal-700 shadow-sm hover:shadow-md"
       style={{
-        background: 'var(--color-surface)',
-        border: '1px solid var(--color-border)',
         borderRadius: 'var(--radius-xl)',
-        boxShadow: 'var(--shadow-sm)',
         overflow: 'hidden',
       }}
-      onMouseEnter={e => { e.currentTarget.style.borderColor = '#99f6e4'; e.currentTarget.style.boxShadow = 'var(--shadow-md)'; }}
-      onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--color-border)'; e.currentTarget.style.boxShadow = 'var(--shadow-sm)'; }}
     >
       {/* Visual thumbnail */}
       <div
@@ -213,7 +198,7 @@ function ModalityPanel({
               className="flex items-center justify-center w-7 h-7"
               style={{
                 background: 'var(--color-primary-subtle)',
-                color: 'var(--color-primary)',
+                color: 'var(--color-primary-dark)',
                 borderRadius: 'var(--radius-md)',
               }}
             >
@@ -222,11 +207,11 @@ function ModalityPanel({
             <span
               style={{
                 fontFamily: 'var(--font-mono)',
-                fontSize: '0.65rem',
+                fontSize: '0.6875rem',
                 fontWeight: 600,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: 'var(--color-primary)',
+                color: 'var(--color-primary-dark)',
               }}
             >
               {tag}
@@ -235,8 +220,8 @@ function ModalityPanel({
           <span
             style={{
               fontFamily: 'var(--font-mono)',
-              fontSize: '0.6rem',
-              color: 'var(--color-text-disabled)',
+              fontSize: '0.6875rem',
+              color: 'var(--color-text-tertiary)',
               letterSpacing: '0.08em',
             }}
           >
@@ -274,32 +259,28 @@ function ModalityPanel({
             <span
               style={{
                 fontFamily: 'var(--font-mono)',
-                fontSize: '0.58rem',
+                fontSize: '0.6875rem',
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: 'var(--color-text-disabled)',
+                color: 'var(--color-text-tertiary)',
               }}
             >
               Severity Scale
             </span>
             <div className="flex items-center gap-1 flex-wrap">
-              {gradeScale.map(({ label, color }, i) => (
+              {gradeScale.map(({ label, dotClass, badgeClass }, i) => (
                 <div key={label} className="flex items-center gap-1">
                   <div
-                    className="flex items-center gap-1 px-2 py-0.5 rounded"
-                    style={{
-                      border: `1px solid ${color}22`,
-                      background: `${color}0f`,
-                      borderRadius: 'var(--radius-sm)',
-                    }}
+                    className={`flex items-center gap-1 px-2 py-0.5 rounded border ${badgeClass}`}
+                    style={{ borderRadius: 'var(--radius-sm)' }}
                   >
-                    <div className="w-1.5 h-1.5 rounded-full" style={{ background: color }} />
-                    <span style={{ fontSize: '0.65rem', fontFamily: 'var(--font-mono)', color, fontWeight: 500 }}>
+                    <div className={`w-1.5 h-1.5 rounded-full ${dotClass}`} />
+                    <span style={{ fontSize: '0.6875rem', fontFamily: 'var(--font-mono)', fontWeight: 500 }}>
                       {label}
                     </span>
                   </div>
                   {i < gradeScale.length - 1 && (
-                    <span style={{ fontSize: '0.5rem', color: 'var(--color-text-disabled)' }}>›</span>
+                    <span aria-hidden="true" style={{ fontSize: '0.6875rem', color: 'var(--color-text-tertiary)' }}>›</span>
                   )}
                 </div>
               ))}
@@ -327,10 +308,10 @@ function ModalityPanel({
               <span
                 style={{
                   fontFamily: 'var(--font-mono)',
-                  fontSize: '0.6rem',
+                  fontSize: '0.6875rem',
                   letterSpacing: '0.08em',
                   textTransform: 'uppercase',
-                  color: 'var(--color-text-disabled)',
+                  color: 'var(--color-text-tertiary)',
                   width: '3.5rem',
                   flexShrink: 0,
                   paddingTop: '1px',
@@ -355,21 +336,17 @@ function ModalityPanel({
         {/* Status badge */}
         <div className="flex items-center gap-2">
           <div
-            className="flex items-center gap-1.5 px-2.5 py-1"
-            style={{
-              background: '#fef3c7',
-              border: '1px solid #fcd34d',
-              borderRadius: 'var(--radius-md)',
-            }}
+            className="flex items-center gap-1.5 px-2.5 py-1 bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700"
+            style={{ borderRadius: 'var(--radius-md)' }}
           >
-            <div className="w-1.5 h-1.5 rounded-full" style={{ background: '#d97706' }} />
+            <div className="w-1.5 h-1.5 rounded-full bg-amber-600 dark:bg-amber-400" />
             <span
+              className="text-amber-800 dark:text-amber-200"
               style={{
                 fontFamily: 'var(--font-mono)',
-                fontSize: '0.58rem',
+                fontSize: '0.6875rem',
                 fontWeight: 600,
                 letterSpacing: '0.1em',
-                color: '#92400e',
                 textTransform: 'uppercase',
               }}
             >
@@ -381,14 +358,11 @@ function ModalityPanel({
         {/* CTA */}
         <Link
           to={to}
-          className="w-full flex items-center justify-center gap-2 py-2.5 mt-auto text-sm font-semibold text-white transition-base"
+          className="w-full flex items-center justify-center gap-2 py-2.5 mt-auto text-sm font-semibold bg-teal-700 text-white hover:bg-teal-800 transition-base coarse:min-h-11"
           style={{
-            background: 'var(--color-primary)',
             borderRadius: 'var(--radius-md)',
             fontFamily: 'var(--font-sans)',
           }}
-          onMouseEnter={e => e.currentTarget.style.background = 'var(--color-primary-dark)'}
-          onMouseLeave={e => e.currentTarget.style.background = 'var(--color-primary)'}
         >
           {cta}
           <ArrowRight size={15} />
@@ -410,10 +384,8 @@ function ActivitySection() {
         <SectionLabel index="02" title="Recent Activity" />
         <button
           onClick={refresh}
-          className="flex items-center gap-1.5 text-xs font-medium transition-base"
-          style={{ color: 'var(--color-text-tertiary)', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'var(--font-sans)' }}
-          onMouseEnter={e => e.currentTarget.style.color = 'var(--color-primary)'}
-          onMouseLeave={e => e.currentTarget.style.color = 'var(--color-text-tertiary)'}
+          className="inline-flex items-center justify-center gap-1.5 text-xs font-medium text-neutral-700 hover:text-accent transition-base coarse:min-h-11 coarse:min-w-11"
+          style={{ background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'var(--font-sans)' }}
           aria-label="Refresh activity"
         >
           <RefreshCw size={12} />
@@ -446,8 +418,8 @@ function ActivitySection() {
 
 function ActivityLoading() {
   return (
-    <div className="flex items-center justify-center gap-3 py-14" style={{ color: 'var(--color-text-disabled)' }}>
-      <RefreshCw size={16} className="animate-spin" />
+    <div role="status" aria-live="polite" className="flex items-center justify-center gap-3 py-14" style={{ color: 'var(--color-text-tertiary)' }}>
+      <RefreshCw size={16} className="animate-spin motion-reduce:animate-none" aria-hidden="true" />
       <span style={{ fontSize: '0.875rem', fontFamily: 'var(--font-sans)' }}>Loading session history…</span>
     </div>
   );
@@ -462,8 +434,8 @@ function ActivityError({ onRetry }) {
       </p>
       <button
         onClick={onRetry}
-        className="text-xs font-medium transition-base"
-        style={{ color: 'var(--color-primary)', background: 'none', border: 'none', cursor: 'pointer' }}
+        className="inline-flex items-center justify-center text-xs font-medium transition-base coarse:min-h-11"
+        style={{ color: 'var(--color-primary-dark)', background: 'none', border: 'none', cursor: 'pointer' }}
       >
         Try again
       </button>
@@ -479,7 +451,7 @@ function ActivityEmpty() {
         style={{
           background: 'var(--color-surface-sunken)',
           borderRadius: 'var(--radius-xl)',
-          color: 'var(--color-text-disabled)',
+          color: 'var(--color-text-tertiary)',
         }}
       >
         <FileSearch size={22} />
@@ -502,27 +474,18 @@ function ActivityEmpty() {
       <div className="flex flex-wrap gap-2 justify-center mt-1">
         <Link
           to="/analysis/chest"
-          className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white transition-base"
+          className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold bg-teal-700 text-white hover:bg-teal-800 transition-base coarse:min-h-11"
           style={{
-            background: 'var(--color-primary)',
             borderRadius: 'var(--radius-md)',
           }}
-          onMouseEnter={e => e.currentTarget.style.background = 'var(--color-primary-dark)'}
-          onMouseLeave={e => e.currentTarget.style.background = 'var(--color-primary)'}
         >
           Start an analysis
           <ArrowRight size={12} />
         </Link>
         <Link
           to="/history"
-          className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium transition-base"
-          style={{
-            border: '1px solid var(--color-border-strong)',
-            borderRadius: 'var(--radius-md)',
-            color: 'var(--color-text-secondary)',
-          }}
-          onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--color-primary)'; e.currentTarget.style.color = 'var(--color-primary)'; }}
-          onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--color-border-strong)'; e.currentTarget.style.color = 'var(--color-text-secondary)'; }}
+          className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-medium border border-neutral-300 text-neutral-700 hover:border-teal-600 dark:hover:border-teal-400 hover:text-accent transition-base coarse:min-h-11"
+          style={{ borderRadius: 'var(--radius-md)' }}
         >
           View full history
           <ChevronRight size={12} />
@@ -535,9 +498,9 @@ function ActivityEmpty() {
 const MODALITY_LABELS = { chest: 'Chest X-Ray', retina: 'Retinal Imaging' };
 const MODALITY_ICONS  = { chest: FlaskConical, retina: Eye };
 const STATUS_STYLES   = {
-  complete: { color: '#059669', bg: '#d1fae5', label: 'Complete' },
-  pending:  { color: '#d97706', bg: '#fef3c7', label: 'Pending'  },
-  error:    { color: '#dc2626', bg: '#fee2e2', label: 'Error'    },
+  complete: { dotClass: 'bg-emerald-600 dark:bg-emerald-400', badgeClass: 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200', label: 'Complete' },
+  pending:  { dotClass: 'bg-amber-600 dark:bg-amber-400',     badgeClass: 'bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-200',         label: 'Pending'  },
+  error:    { dotClass: 'bg-red-600 dark:bg-red-400',         badgeClass: 'bg-red-50 dark:bg-red-950/40 text-red-800 dark:text-red-200',                 label: 'Error'    },
 };
 
 function ActivityList({ sessions }) {
@@ -555,7 +518,7 @@ function ActivityList({ sessions }) {
         }}
       >
         {['Modality','File','Status','Date',''].map((h, i) => (
-          <span key={i} style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--color-text-disabled)' }}>
+          <span key={i} style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6875rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--color-text-tertiary)' }}>
             {h}
           </span>
         ))}
@@ -596,26 +559,24 @@ function ActivityList({ sessions }) {
             </span>
 
             {/* Status */}
-            <div className="flex items-center gap-1.5 px-2 py-0.5 rounded w-fit"
-              style={{ background: status.bg, borderRadius: 'var(--radius-sm)' }}>
-              <div className="w-1.5 h-1.5 rounded-full" style={{ background: status.color }} />
-              <span style={{ fontSize: '0.65rem', fontWeight: 600, fontFamily: 'var(--font-mono)', color: status.color, letterSpacing: '0.08em' }}>
+            <div className={`flex items-center gap-1.5 px-2 py-0.5 rounded w-fit ${status.badgeClass}`}
+              style={{ borderRadius: 'var(--radius-sm)' }}>
+              <div className={`w-1.5 h-1.5 rounded-full ${status.dotClass}`} />
+              <span style={{ fontSize: '0.6875rem', fontWeight: 600, fontFamily: 'var(--font-mono)', letterSpacing: '0.08em' }}>
                 {status.label}
               </span>
             </div>
 
             {/* Date */}
-            <span style={{ fontSize: '0.72rem', fontFamily: 'var(--font-mono)', color: 'var(--color-text-disabled)' }}>
+            <span style={{ fontSize: '0.72rem', fontFamily: 'var(--font-mono)', color: 'var(--color-text-tertiary)' }}>
               {date}
             </span>
 
             {/* Link */}
             <Link
               to="/history"
-              className="text-xs font-medium transition-base"
-              style={{ color: 'var(--color-primary)', fontFamily: 'var(--font-sans)' }}
-              onMouseEnter={e => e.currentTarget.style.color = 'var(--color-primary-dark)'}
-              onMouseLeave={e => e.currentTarget.style.color = 'var(--color-primary)'}
+              className="inline-flex items-center justify-center text-xs font-medium text-accent hover:underline transition-base coarse:min-h-11 coarse:min-w-11"
+              style={{ fontFamily: 'var(--font-sans)' }}
             >
               View
             </Link>
@@ -628,13 +589,13 @@ function ActivityList({ sessions }) {
         className="flex items-center justify-between px-5 py-3"
         style={{ borderTop: '1px solid var(--color-border)', background: 'var(--color-surface-sunken)' }}
       >
-        <span style={{ fontSize: '0.72rem', fontFamily: 'var(--font-mono)', color: 'var(--color-text-disabled)' }}>
+        <span style={{ fontSize: '0.72rem', fontFamily: 'var(--font-mono)', color: 'var(--color-text-tertiary)' }}>
           {sessions.length} session{sessions.length !== 1 ? 's' : ''} in local storage
         </span>
         <Link
           to="/history"
-          className="flex items-center gap-1 text-xs font-medium transition-base"
-          style={{ color: 'var(--color-primary)', fontFamily: 'var(--font-sans)' }}
+          className="inline-flex items-center gap-1 text-xs font-medium transition-base coarse:min-h-11"
+          style={{ color: 'var(--color-primary-dark)', fontFamily: 'var(--font-sans)' }}
         >
           Full history <ChevronRight size={12} />
         </Link>
@@ -675,9 +636,9 @@ const CAPABILITIES = [
 ];
 
 const CAPABILITY_STATUS = {
-  pending:  { icon: Circle,       color: '#d97706', label: 'Integration Pending',    bg: '#fef3c7' },
-  proposed: { icon: AlertCircle,  color: '#6c757d', label: 'Proposed',               bg: '#f1f3f5' },
-  complete: { icon: CheckCircle2, color: '#059669', label: 'Complete',               bg: '#d1fae5' },
+  pending:  { icon: Circle,       iconClass: 'text-amber-700 dark:text-amber-400',   badgeClass: 'bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-200',     label: 'Integration Pending' },
+  proposed: { icon: AlertCircle,  iconClass: 'text-neutral-700',                     badgeClass: 'bg-neutral-100 dark:bg-neutral-200/40 text-neutral-700',                  label: 'Proposed'            },
+  complete: { icon: CheckCircle2, iconClass: 'text-emerald-700 dark:text-emerald-400', badgeClass: 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200', label: 'Complete'            },
 };
 
 function ResearchStatusSection() {
@@ -703,8 +664,8 @@ function ResearchStatusSection() {
             Platform Capabilities
           </span>
           <span
-            className="px-2.5 py-0.5 rounded"
-            style={{ fontFamily: 'var(--font-mono)', fontSize: '0.58rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: '#92400e', background: '#fef3c7', border: '1px solid #fcd34d', borderRadius: 'var(--radius-md)' }}
+            className="px-2.5 py-0.5 rounded bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-200"
+            style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6875rem', letterSpacing: '0.1em', textTransform: 'uppercase', borderRadius: 'var(--radius-md)' }}
           >
             Research Phase
           </span>
@@ -720,7 +681,7 @@ function ResearchStatusSection() {
               className="flex items-center gap-4 px-5 py-3.5"
               style={{ borderBottom: i < CAPABILITIES.length - 1 ? '1px solid var(--color-border)' : 'none' }}
             >
-              <Icon size={15} style={{ color: cfg.color, flexShrink: 0 }} />
+              <Icon size={15} className={`shrink-0 ${cfg.iconClass}`} />
               <div className="flex-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
                 <span style={{ fontFamily: 'var(--font-sans)', fontSize: '0.875rem', fontWeight: 500, color: 'var(--color-text-primary)' }}>
                   {title}
@@ -730,10 +691,10 @@ function ResearchStatusSection() {
                 </span>
               </div>
               <div
-                className="shrink-0 px-2 py-0.5 rounded"
-                style={{ background: cfg.bg, borderRadius: 'var(--radius-sm)' }}
+                className={`shrink-0 px-2 py-0.5 rounded ${cfg.badgeClass}`}
+                style={{ borderRadius: 'var(--radius-sm)' }}
               >
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6rem', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', color: cfg.color }}>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6875rem', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
                   {cfg.label}
                 </span>
               </div>
@@ -785,10 +746,10 @@ function SectionLabel({ index, title }) {
       <span
         style={{
           fontFamily: 'var(--font-mono)',
-          fontSize: '0.6rem',
+          fontSize: '0.6875rem',
           fontWeight: 500,
           letterSpacing: '0.1em',
-          color: 'var(--color-text-disabled)',
+          color: 'var(--color-text-tertiary)',
         }}
       >
         {index}
